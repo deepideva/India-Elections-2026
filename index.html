@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>India Assembly Elections 2026 — Live Results</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --saffron: #FF6B00;
+      --white:   #FFFFFF;
+      --green:   #138808;
+      --navy:    #000080;
+      --bg:      #0A0A14;
+      --surface: #11111F;
+      --card:    #181828;
+      --border:  rgba(255,255,255,0.08);
+      --text:    #E8E8F0;
+      --muted:   #888899;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── HERO ── */
+    header {
+      position: relative;
+      padding: 0;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .tricolor-bar {
+      display: flex;
+      height: 6px;
+    }
+    .tricolor-bar span { flex: 1; }
+    .tricolor-bar .s { background: var(--saffron); }
+    .tricolor-bar .w { background: var(--white); }
+    .tricolor-bar .g { background: var(--green); }
+
+    .hero-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 48px 24px 40px;
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .ashoka-wheel {
+      font-size: 72px;
+      line-height: 1;
+      animation: spin 20s linear infinite;
+      flex-shrink: 0;
+      opacity: 0.85;
+    }
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+
+    .hero-text h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(26px, 4vw, 46px);
+      font-weight: 900;
+      line-height: 1.1;
+      background: linear-gradient(135deg, var(--saffron) 0%, #FFD700 50%, var(--green) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-text .subtitle {
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 300;
+      letter-spacing: 0.04em;
+    }
+
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(255,107,0,0.15);
+      border: 1px solid rgba(255,107,0,0.4);
+      color: var(--saffron);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 99px;
+      margin-top: 14px;
+    }
+    .live-dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--saffron);
+      animation: pulse 1.4s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: 0.4; transform: scale(0.7); }
+    }
+
+    /* ── SOURCE NOTE ── */
+    .source-note {
+      max-width: 1100px;
+      margin: 28px auto 0;
+      padding: 0 24px;
+    }
+    .source-card {
+      background: rgba(19,136,8,0.08);
+      border: 1px solid rgba(19,136,8,0.25);
+      border-radius: 10px;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .source-card .icon { font-size: 22px; }
+    .source-card p { font-size: 13px; color: var(--muted); line-height: 1.6; }
+    .source-card a { color: #6EE77A; text-decoration: none; font-weight: 500; }
+    .source-card a:hover { text-decoration: underline; }
+
+    /* ── STATES TABS ── */
+    .tabs-section {
+      max-width: 1100px;
+      margin: 36px auto 0;
+      padding: 0 24px;
+    }
+
+    .tabs-label {
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 9px 18px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .tab-btn:hover { border-color: var(--saffron); color: var(--text); }
+    .tab-btn.active {
+      background: var(--saffron);
+      border-color: var(--saffron);
+      color: #fff;
+    }
+
+    /* ── IFRAME PANEL ── */
+    .iframe-section {
+      max-width: 1100px;
+      margin: 24px auto 0;
+      padding: 0 24px;
+    }
+
+    .iframe-wrapper {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .iframe-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 18px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+    .iframe-topbar .dots span {
+      display: inline-block;
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      margin-right: 5px;
+    }
+    .iframe-topbar .dots .r { background: #FF5F57; }
+    .iframe-topbar .dots .y { background: #FFBD2E; }
+    .iframe-topbar .dots .g { background: #28CA41; }
+
+    .iframe-url {
+      font-size: 12px;
+      color: var(--muted);
+      background: var(--bg);
+      padding: 4px 14px;
+      border-radius: 6px;
+      letter-spacing: 0.02em;
+    }
+
+    .open-link {
+      font-size: 12px;
+      color: var(--saffron);
+      text-decoration: none;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .open-link:hover { text-decoration: underline; }
+
+    #eci-iframe {
+      width: 100%;
+      height: 680px;
+      border: none;
+      display: block;
+      background: #fff;
+    }
+
+    .iframe-blocker-msg {
+      display: none;
+      padding: 60px 24px;
+      text-align: center;
+    }
+    .iframe-blocker-msg h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      margin-bottom: 10px;
+      color: var(--saffron);
+    }
+    .iframe-blocker-msg p { color: var(--muted); font-size: 14px; line-height: 1.7; }
+    .iframe-blocker-msg .big-link {
+      display: inline-block;
+      margin-top: 20px;
+      background: var(--saffron);
+      color: #fff;
+      padding: 12px 28px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 14px;
+      transition: opacity 0.2s;
+    }
+    .iframe-blocker-msg .big-link:hover { opacity: 0.85; }
+
+    /* ── STATES INFO CARDS ── */
+    .states-section {
+      max-width: 1100px;
+      margin: 44px auto 0;
+      padding: 0 24px;
+    }
+    .section-heading {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .section-sub { color: var(--muted); font-size: 13px; margin-bottom: 22px; }
+
+    .states-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 14px;
+    }
+
+    .state-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      cursor: pointer;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .state-card:hover { border-color: var(--saffron); transform: translateY(-2px); }
+    .state-card .emoji { font-size: 28px; margin-bottom: 10px; }
+    .state-card h3 { font-size: 15px; font-weight: 500; margin-bottom: 4px; }
+    .state-card .seats { font-size: 12px; color: var(--muted); }
+
+    /* ── FOOTER ── */
+    footer {
+      max-width: 1100px;
+      margin: 52px auto 0;
+      padding: 24px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    footer p { font-size: 12px; color: var(--muted); }
+    footer a { color: var(--saffron); text-decoration: none; }
+
+    @media (max-width: 600px) {
+      .hero-inner { flex-direction: column; align-items: flex-start; gap: 16px; }
+      .ashoka-wheel { font-size: 48px; }
+      #eci-iframe { height: 520px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="tricolor-bar">
+    <span class="s"></span><span class="w"></span><span class="g"></span>
+  </div>
+  <div class="hero-inner">
+    <div class="ashoka-wheel">☸</div>
+    <div class="hero-text">
+      <h1>India Assembly Elections 2026<br/>Live Results</h1>
+      <p class="subtitle">West Bengal · Tamil Nadu · Kerala · Assam · Puducherry &nbsp;|&nbsp; Counting Day: 4 May 2026</p>
+      <div class="live-badge"><span class="live-dot"></span> Live — Official ECI Data</div>
+    </div>
+  </div>
+</header>
+
+<!-- SOURCE NOTE -->
+<div class="source-note">
+  <div class="source-card">
+    <span class="icon">🏛️</span>
+    <p>
+      All data is sourced directly from the <strong>Election Commission of India</strong> official results portal.
+      <a href="https://results.eci.gov.in" target="_blank" rel="noopener">results.eci.gov.in ↗</a> — 
+      This is public government data. Trends start from 8:00 AM IST on 4 May 2026.
+    </p>
+  </div>
+</div>
+
+<!-- STATE TABS -->
+<div class="tabs-section">
+  <p class="tabs-label">Jump to a state</p>
+  <div class="tabs">
+    <button class="tab-btn active" onclick="loadState('home', this)">🗳️ All States</button>
+    <button class="tab-btn" onclick="loadState('wb', this)">🐯 West Bengal</button>
+    <button class="tab-btn" onclick="loadState('tn', this)">🌊 Tamil Nadu</button>
+    <button class="tab-btn" onclick="loadState('kl', this)">🌴 Kerala</button>
+    <button class="tab-btn" onclick="loadState('as', this)">🎋 Assam</button>
+    <button class="tab-btn" onclick="loadState('py', this)">🏖️ Puducherry</button>
+  </div>
+</div>
+
+<!-- IFRAME PANEL -->
+<div class="iframe-section">
+  <div class="iframe-wrapper">
+    <div class="iframe-topbar">
+      <div class="dots">
+        <span class="r"></span><span class="y"></span><span class="g"></span>
+      </div>
+      <span class="iframe-url" id="url-display">results.eci.gov.in</span>
+      <a class="open-link" id="open-eci" href="https://results.eci.gov.in" target="_blank" rel="noopener">
+        Open in new tab ↗
+      </a>
+    </div>
+    <iframe
+      id="eci-iframe"
+      src="https://results.eci.gov.in"
+      title="Election Commission of India — Live Results"
+      sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
+    ></iframe>
+    <!-- Shown if iframe is blocked by ECI's X-Frame-Options -->
+    <div class="iframe-blocker-msg" id="fallback-msg">
+      <h3>Results Loading…</h3>
+      <p>
+        The ECI website may restrict embedding in some browsers.<br/>
+        Click below to view the official live results directly.
+      </p>
+      <a class="big-link" href="https://results.eci.gov.in" target="_blank" rel="noopener">
+        View Official Results on ECI →
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- STATE INFO CARDS -->
+<div class="states-section">
+  <h2 class="section-heading">States at a Glance</h2>
+  <p class="section-sub">Click any card to load that state's results above</p>
+  <div class="states-grid">
+    <div class="state-card" onclick="loadStateCard('wb')">
+      <div class="emoji">🐯</div>
+      <h3>West Bengal</h3>
+      <div class="seats">293 Seats · TMC vs BJP</div>
+    </div>
+    <div class="state-card" onclick="loadStateCard('tn')">
+      <div class="emoji">🌊</div>
+      <h3>Tamil Nadu</h3>
+      <div class="seats">234 Seats · DMK vs AIADMK</div>
+    </div>
+    <div class="state-card" onclick="loadStateCard('kl')">
+      <div class="emoji">🌴</div>
+      <h3>Kerala</h3>
+      <div class="seats">140 Seats · LDF vs UDF</div>
+    </div>
+    <div class="state-card" onclick="loadStateCard('as')">
+      <div class="emoji">🎋</div>
+      <h3>Assam</h3>
+      <div class="seats">126 Seats · BJP vs Congress</div>
+    </div>
+    <div class="state-card" onclick="loadStateCard('py')">
+      <div class="emoji">🏖️</div>
+      <h3>Puducherry</h3>
+      <div class="seats">30 Seats · AINRC vs Congress</div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>Data Source: <a href="https://results.eci.gov.in" target="_blank">Election Commission of India</a> · Public Government Data</p>
+  <p>Last refreshed: <span id="refresh-time"></span></p>
+</footer>
+
+<script>
+  // State URL map — ECI uses query params for state filtering
+  const stateUrls = {
+    home: 'https://results.eci.gov.in',
+    wb:   'https://results.eci.gov.in/ResultAcGenMay2026/partywiseresult-S22.htm',
+    tn:   'https://results.eci.gov.in/ResultAcGenMay2026/partywiseresult-S23.htm',
+    kl:   'https://results.eci.gov.in/ResultAcGenMay2026/partywiseresult-S10.htm',
+    as:   'https://results.eci.gov.in/ResultAcGenMay2026/partywiseresult-S03.htm',
+    py:   'https://results.eci.gov.in/ResultAcGenMay2026/partywiseresult-U05.htm',
+  };
+
+  const stateNames = { home:'All States', wb:'West Bengal', tn:'Tamil Nadu', kl:'Kerala', as:'Assam', py:'Puducherry' };
+
+  function loadState(key, btn) {
+    // Update active tab
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const url = stateUrls[key];
+    document.getElementById('eci-iframe').src = url;
+    document.getElementById('url-display').textContent = url.replace('https://', '');
+    document.getElementById('open-eci').href = url;
+  }
+
+  function loadStateCard(key) {
+    const url = stateUrls[key];
+    document.getElementById('eci-iframe').src = url;
+    document.getElementById('url-display').textContent = url.replace('https://', '');
+    document.getElementById('open-eci').href = url;
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    window.scrollTo({ top: document.querySelector('.iframe-section').offsetTop - 20, behavior: 'smooth' });
+  }
+
+  // Refresh timestamp
+  function updateTime() {
+    const now = new Date();
+    document.getElementById('refresh-time').textContent = now.toLocaleTimeString('en-IN', { hour:'2-digit', minute:'2-digit', second:'2-digit', timeZone:'Asia/Kolkata' }) + ' IST';
+  }
+  updateTime();
+  setInterval(updateTime, 1000);
+
+  // Detect iframe load failure (ECI blocks iframes via X-Frame-Options)
+  const iframe = document.getElementById('eci-iframe');
+  iframe.addEventListener('load', function() {
+    try {
+      // If ECI blocks, contentDocument will be null or throw
+      const doc = iframe.contentDocument;
+      if (!doc || doc.URL === 'about:blank') throw new Error();
+    } catch(e) {
+      document.getElementById('fallback-msg').style.display = 'block';
+      iframe.style.display = 'none';
+    }
+  });
+</script>
+</body>
+</html>
